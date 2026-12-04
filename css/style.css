@@ -547,8 +547,9 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
+/* angka ditaruh di tengah kolom, sejajar dengan judul kolomnya */
 .lb-num {
-  text-align: right;
+  text-align: center;
   font-weight: 600;
 }
 

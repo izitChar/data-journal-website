@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Dataset | Data Journal</title>
+  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <!-- font dari Google Fonts (Inter untuk teks biasa, Inter Tight untuk judul) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,700;0,800;1,800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- header (sama di semua halaman) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo-mark.svg" alt="">
+        <span>Data Journal</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <img src="assets/icons/menu.svg" alt="">
+      </button>
+
+      <!-- halaman upload dibuka lewat tombol hitam, jadi tidak ada link menu yang active -->
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+        <a href="upload.html" class="btn btn-primary btn-sm" aria-current="page">
+          <img src="assets/icons/upload.svg" alt="">
+          Upload Dataset
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- judul halaman -->
+    <section class="page-intro">
+      <div class="container page-intro-inner">
+        <div>
+          <p class="overline">Upload dataset</p>
+          <h1 class="display">Share your<br>dataset.</h1>
+        </div>
+        <p>Fill in the form and attach your file. A curator checks every public upload before it shows up on Explore.</p>
+      </div>
+    </section>
+
+    <!-- form di kiri, catatan singkat di kanan -->
+    <section class="section">
+      <div class="container upload-layout">
+
+        <!-- novalidate: validasi bawaan browser dimatikan, semua dicek di upload.js -->
+        <form class="upload-form" id="upload-form" novalidate>
+
+          <!-- 1. input email -->
+          <div class="field">
+            <label for="email">Email address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" aria-describedby="email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+
+          <!-- 2. input teks -->
+          <div class="field">
+            <label for="dataset-name">Dataset name <span class="req">*</span></label>
+            <input type="text" id="dataset-name" name="dataset-name" placeholder="e.g. Jakarta Air Quality 2025" aria-describedby="dataset-name-hint dataset-name-error">
+            <p class="field-hint" id="dataset-name-hint">3 to 80 characters.</p>
+            <p class="field-error" id="dataset-name-error"></p>
+          </div>
+
+          <!-- 3. dropdown (select) -->
+          <div class="field">
+            <label for="license">License <span class="req">*</span></label>
+            <select id="license" name="license" aria-describedby="license-error">
+              <option value="">Choose a license</option>
+              <option value="cc-by-4.0">CC BY 4.0</option>
+              <option value="cc-by-sa-4.0">CC BY-SA 4.0</option>
+              <option value="cc0-1.0">CC0 1.0 (public domain)</option>
+              <option value="odbl-1.0">ODbL 1.0</option>
+              <option value="mit">MIT</option>
+            </select>
+            <p class="field-error" id="license-error"></p>
+          </div>
+
+          <!-- 4. upload file. input aslinya disembunyikan, yang kelihatan kotak drop-nya -->
+          <div class="field">
+            <span class="field-label" id="file-label">Dataset file <span class="req">*</span></span>
+            <label class="file-drop" for="dataset-file">
+              <img src="assets/icons/upload.svg" alt="">
+              <span class="file-drop-text">Drag and drop your file here, or <u>browse</u></span>
+              <span class="file-drop-hint">CSV, JSON, Parquet, or ZIP up to 2 GB</span>
+              <!-- nama file yang dipilih ditulis di sini oleh upload.js -->
+              <span class="file-name" id="file-name"></span>
+            </label>
+            <input type="file" id="dataset-file" name="dataset-file" class="visually-hidden" accept=".csv,.json,.parquet,.zip" aria-labelledby="file-label" aria-describedby="file-error">
+            <p class="field-error" id="file-error"></p>
+          </div>
+
+          <!-- 5. radio button, pilih salah satu -->
+          <fieldset class="field">
+            <legend>Visibility <span class="req">*</span></legend>
+            <div class="choice-group">
+              <label class="choice">
+                <input type="radio" name="visibility" value="public">
+                <span>
+                  <strong>Public</strong>
+                  <small>Anyone can find and download it.</small>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="visibility" value="private">
+                <span>
+                  <strong>Private</strong>
+                  <small>Only you can see it.</small>
+                </span>
+              </label>
+            </div>
+            <p class="field-error" id="visibility-error"></p>
+          </fieldset>
+
+          <!-- 6. checkbox persetujuan, dua-duanya wajib dicentang -->
+          <div class="field">
+            <label class="check">
+              <input type="checkbox" id="agree-terms" name="agree-terms">
+              <span>I agree to the Terms of Service and Privacy Policy.</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="agree-license" name="agree-license">
+              <span>I confirm the license I chose is valid and truthful.</span>
+            </label>
+            <p class="field-error" id="agree-error"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary upload-submit">
+            <img src="assets/icons/upload.svg" alt="">
+            Upload Dataset
+          </button>
+
+          <!-- pesan sukses, muncul kalau semua isian sudah benar -->
+          <p class="form-success" id="form-success" role="status" hidden></p>
+        </form>
+
+        <!-- catatan sebelum upload -->
+        <aside class="upload-note">
+          <p class="overline">Before you upload</p>
+          <ul class="check-list">
+            <li>Use CSV, JSON, Parquet, or ZIP</li>
+            <li>Keep the file under 2 GB</li>
+            <li>Pick the license the data was first released under</li>
+            <li>Private uploads stay visible only to you</li>
+          </ul>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- footer (sama di semua halaman) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="assets/images/logo-mark-white.svg" alt="">
+            <span>Data Journal</span>
+          </a>
+          <p>Open datasets shared by the community, free for everyone.</p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="explore.html">Explore</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="upload.html">Upload Dataset</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Follow</h4>
+            <ul>
+              <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://x.com" target="_blank" rel="noopener">X</a></li>
+              <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-bottom">&copy; 2026 Data Journal. Every dataset is shared under its stated license.</p>
+    </div>
+  </footer>
+
+  <!-- script untuk menu di HP, lalu validasi form upload -->
+  <script src="js/main.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>

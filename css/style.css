@@ -12,6 +12,8 @@
   --gray-line: #E6E6E6;
   --gray-soft: #F4F5F7;
   --line-dark: #2A2A2A;
+  --red: #D93036;
+  --blue-soft: #EEF1FF;
 
   --font-body: "Inter", system-ui, sans-serif;
   --font-head: "Inter Tight", "Inter", sans-serif;
@@ -855,6 +857,20 @@ ol .lb-row:hover {
   letter-spacing: -0.01em;
 }
 
+/* "what drives us" di bagian bawah kotak misi, dipisah garis tipis */
+.mission-drive {
+  max-width: 760px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.mission-drive p:last-child {
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+
 /* about: timeline sejarah, tahun di kiri dan cerita di kanan */
 .timeline li {
   display: grid;
@@ -986,6 +1002,274 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
+/* upload: form di kiri, catatan di kanan */
+.upload-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 340px;
+  justify-content: space-between;
+  align-items: start;
+  gap: 56px;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* satu field = label, input, lalu pesan error */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field label,
+.field-label,
+.field legend {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+/* tanda bintang untuk field wajib */
+.req {
+  color: var(--cobalt);
+}
+
+.field input[type="email"],
+.field input[type="text"],
+.field select {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  border: 1.5px solid #CFCFCF;
+  border-radius: 12px;
+  background-color: var(--paper);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input::placeholder {
+  color: var(--gray-mid);
+}
+
+/* panah bawaan select diganti ikon sendiri supaya sama di semua browser */
+.field select {
+  appearance: none;
+  padding-right: 48px;
+  background: var(--paper) url("../assets/icons/chevron-down.svg") right 16px center / 20px no-repeat;
+  cursor: pointer;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 4px rgba(36, 72, 255, 0.12);
+}
+
+.field-hint {
+  font-size: 13px;
+  color: var(--gray-text);
+}
+
+/* pesan error kosong tidak makan tempat */
+.field-error {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--red);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+/* class has-error ditambahkan oleh upload.js kalau isinya salah */
+.field.has-error input[type="email"],
+.field.has-error input[type="text"],
+.field.has-error select,
+.field.has-error .file-drop {
+  border-color: var(--red);
+}
+
+/* input yang disembunyikan tapi tetap bisa dibaca screen reader */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* kotak drag and drop file */
+.file-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 36px 24px;
+  border: 1.5px dashed #CFCFCF;
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.file-drop img {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 6px;
+}
+
+/* is-dragover ditambahkan upload.js waktu file sedang ditarik ke atas kotak */
+.file-drop:hover,
+.file-drop.is-dragover {
+  border-color: var(--cobalt);
+  background-color: var(--blue-soft);
+}
+
+/* input file-nya tersembunyi, jadi garis fokus dipindah ke kotak ini */
+.field:focus-within .file-drop {
+  border-color: var(--cobalt);
+}
+
+.file-drop-text {
+  font-weight: 600;
+}
+
+.file-drop-text u {
+  color: var(--cobalt);
+}
+
+.file-drop-hint {
+  font-size: 13px;
+  color: var(--gray-text);
+}
+
+.file-name {
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.file-name:empty {
+  display: none;
+}
+
+/* pilihan public / private dibuat seperti kartu */
+.choice-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1.5px solid #CFCFCF;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.choice:hover {
+  border-color: var(--ink);
+}
+
+/* kartu yang dipilih jadi biru */
+.choice:has(input:checked) {
+  border-color: var(--cobalt);
+  background-color: var(--blue-soft);
+}
+
+.choice span {
+  display: flex;
+  flex-direction: column;
+}
+
+.choice strong {
+  font-size: 15px;
+}
+
+.choice small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gray-text);
+}
+
+/* warna radio dan checkbox bawaan diganti biru */
+.choice input,
+.check input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--cobalt);
+  cursor: pointer;
+}
+
+/* checkbox persetujuan, teksnya tidak tebal seperti label biasa */
+.field .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.upload-submit {
+  align-self: flex-start;
+  padding: 16px 32px;
+}
+
+/* pesan sukses setelah form lolos semua validasi */
+.form-success {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background-color: var(--blue-soft);
+  font-weight: 500;
+  color: var(--cobalt-dark);
+}
+
+/* catatan di kanan, ikut turun waktu di-scroll */
+.upload-note {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  padding: 32px;
+  border-radius: 24px;
+  background-color: var(--gray-soft);
+}
+
+.upload-note .overline {
+  margin-bottom: 20px;
+  color: var(--gray-text);
+}
+
+.upload-note .check-list li {
+  border-color: #E1E3E8;
+  font-size: 15px;
+}
+
 /* footer */
 .site-footer {
   margin-top: 40px;
@@ -1045,7 +1329,7 @@ ol .lb-row:hover {
   font-size: 13px;
 }
 
-/* tablet: hero, leaderboard, judul explore, isi detail, dan kartu nilai about jadi satu kolom.
+/* tablet: hero, leaderboard, judul explore, isi detail, kartu nilai about, dan form upload jadi satu kolom.
    card dataset dan kartu tim jadi 2 per baris */
 @media (max-width: 1023px) {
   .hero-inner,
@@ -1066,6 +1350,15 @@ ol .lb-row:hover {
 
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .upload-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-note {
+    position: static;
+    order: -1;
   }
 
   /* kotak download pindah ke atas deskripsi dan tidak sticky lagi */
@@ -1204,6 +1497,18 @@ ol .lb-row:hover {
 
   .mission-card {
     padding: 32px 24px;
+  }
+
+  .choice-group {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-submit {
+    align-self: stretch;
+  }
+
+  .upload-note {
+    padding: 24px;
   }
 
   /* tahun pindah ke atas ceritanya */

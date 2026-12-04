@@ -631,6 +631,168 @@ ol {
   background-color: var(--gray-soft);
 }
 
+/* detail: bagian judul */
+.detail-head {
+  padding: 40px 0 56px;
+  border-bottom: 1px solid var(--gray-line);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+  font-size: 14px;
+  color: var(--gray-text);
+}
+
+.breadcrumb a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* halaman yang sedang dibuka ditebalkan */
+.breadcrumb [aria-current="page"] {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chip {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 6px 14px;
+  border: 1px solid var(--gray-line);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.detail-head h1 {
+  font-size: clamp(48px, 8vw, 96px);
+}
+
+/* uploader dan tanggal update sejajar, dipisah garis */
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+  margin-top: 36px;
+}
+
+.uploader,
+.updated {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.updated {
+  padding-left: 32px;
+  border-left: 1px solid var(--gray-line);
+}
+
+.updated img {
+  width: 22px;
+  height: 22px;
+}
+
+/* detail: deskripsi kiri, kotak aksi kanan */
+.detail-body {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: start;
+  gap: 64px;
+}
+
+.description h2 {
+  margin-bottom: 20px;
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.description p {
+  max-width: 680px;
+  margin-bottom: 16px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #3A3A3A;
+}
+
+.description h3 {
+  margin: 36px 0 16px;
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* list dengan tanda centang biru */
+.check-list li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 12px;
+  color: #3A3A3A;
+}
+
+.check-list li::before {
+  content: "\2713"; /* kode untuk tanda centang */
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--cobalt);
+}
+
+/* kotak download, ikut turun waktu di-scroll (sticky) */
+.action-card {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px;
+  border: 1px solid var(--gray-line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.action-card .overline {
+  margin-bottom: 0;
+  color: var(--gray-text);
+}
+
+.file-size {
+  font-family: var(--font-head);
+  font-size: 52px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.file-info {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--gray-text);
+}
+
+/* tombol save setelah diklik jadi hitam */
+.save-btn.is-saved {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.save-btn.is-saved img {
+  filter: invert(1);
+}
+
+.card-stats {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--gray-text);
+}
+
 /* footer */
 .site-footer {
   margin-top: 40px;
@@ -690,17 +852,24 @@ ol {
   font-size: 13px;
 }
 
-/* tablet: hero, leaderboard, dan judul explore jadi satu kolom, card jadi 2 per baris */
+/* tablet: hero, leaderboard, judul explore, dan isi detail jadi satu kolom, card jadi 2 per baris */
 @media (max-width: 1023px) {
   .hero-inner,
   .leaderboard-wrap,
-  .page-intro-inner {
+  .page-intro-inner,
+  .detail-body {
     grid-template-columns: 1fr;
     gap: 48px;
   }
 
   .dataset-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* kotak download pindah ke atas deskripsi dan tidak sticky lagi */
+  .action-card {
+    position: static;
+    order: -1;
   }
 }
 
@@ -799,6 +968,28 @@ ol {
 
   .category-title h2 {
     font-size: 24px;
+  }
+
+  .detail-head {
+    padding: 28px 0 40px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 28px;
+  }
+
+  .detail-meta {
+    gap: 16px;
+  }
+
+  /* garis pemisah tidak perlu karena tanggal turun ke bawah */
+  .updated {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .action-card {
+    padding: 24px;
   }
 
   /* tidak cukup tempat untuk 4 kolom, jadi kolom Datasets disembunyikan */

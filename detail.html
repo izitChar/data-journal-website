@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indo News Corpus 2025 | Data Journal</title>
+  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <!-- font dari Google Fonts (Inter untuk teks biasa, Inter Tight untuk judul) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,700;0,800;1,800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- header (sama di semua halaman) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo-mark.svg" alt="">
+        <span>Data Journal</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <img src="assets/icons/menu.svg" alt="">
+      </button>
+
+      <!-- halaman detail dibuka dari Explore, jadi Explore tetap active -->
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html" class="active">Explore</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+        <a href="upload.html" class="btn btn-primary btn-sm">
+          <img src="assets/icons/upload.svg" alt="">
+          Upload Dataset
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- judul dataset, uploader, dan tanggal update -->
+    <section class="detail-head">
+      <div class="container">
+        <!-- breadcrumb: posisi halaman ini -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="explore.html">Explore</a>
+          <span>/</span>
+          <a href="explore.html#nlp">Natural Language Processing</a>
+          <span>/</span>
+          <span aria-current="page">Indo News Corpus 2025</span>
+        </nav>
+
+        <span class="chip">Natural Language</span>
+        <h1 class="display">Indo News<br>Corpus 2025.</h1>
+
+        <div class="detail-meta">
+          <div class="uploader">
+            <span class="avatar">RH</span>
+            <div>
+              <span class="lb-name">Rina Hartono</span>
+              <span class="lb-handle">@rinah &middot; 58 datasets</span>
+            </div>
+          </div>
+
+          <div class="updated">
+            <img src="assets/icons/clock.svg" alt="">
+            <div>
+              <span class="lb-handle">Last updated</span>
+              <time class="lb-name" datetime="2026-11-30">Nov 30, 2026</time>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- deskripsi di kiri, kotak download dan save di kanan -->
+    <section class="section">
+      <div class="container detail-body">
+
+        <article class="description">
+          <h2>About this dataset</h2>
+          <p>Indo News Corpus 2025 collects 2.1 million news articles published by 40 Indonesian online outlets between January 2018 and June 2025. Every article was deduplicated, stripped of ads and boilerplate, and labeled with one of 12 topic categories.</p>
+          <p>The corpus is built for training and evaluating Indonesian language models, topic classifiers, and news summarization systems. Each row holds the article ID, publish date, source, headline, body text, topic, and word count.</p>
+
+          <h3>What's inside</h3>
+          <ul class="check-list">
+            <li>2,104,388 articles from 40 outlets</li>
+            <li>12 topic labels, human-checked on a 5% sample</li>
+            <li>Average length of 412 words per article</li>
+            <li>UTF-8 CSV, split into train, validation, and test</li>
+          </ul>
+        </article>
+
+        <aside class="action-card">
+          <p class="overline">Free download</p>
+          <p class="file-size">840 MB</p>
+          <p class="file-info">CSV &middot; 2.1M rows &middot; 9 columns</p>
+
+          <!-- atribut download: file langsung terunduh waktu diklik -->
+          <a href="assets/files/indo-news-corpus-sample.csv" class="btn btn-primary" download>
+            <img src="assets/icons/download.svg" alt="">
+            Download Dataset
+          </a>
+
+          <!-- tombol save, diatur di detail.js -->
+          <button type="button" class="btn btn-outline save-btn" aria-pressed="false">
+            <img src="assets/icons/bookmark.svg" alt="">
+            <span>Save Dataset</span>
+          </button>
+
+          <p class="card-stats">9,812 downloads &middot; <span id="save-count">1,204</span> saves</p>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- footer (sama di semua halaman) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="assets/images/logo-mark-white.svg" alt="">
+            <span>Data Journal</span>
+          </a>
+          <p>Open datasets shared by the community, free for everyone.</p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="explore.html">Explore</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="upload.html">Upload Dataset</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Follow</h4>
+            <ul>
+              <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://x.com" target="_blank" rel="noopener">X</a></li>
+              <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-bottom">&copy; 2026 Data Journal. Every dataset is shared under its stated license.</p>
+    </div>
+  </footer>
+
+  <!-- script untuk menu di HP, lalu script khusus halaman ini (tombol save) -->
+  <script src="js/main.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

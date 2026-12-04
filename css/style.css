@@ -721,7 +721,7 @@ ol {
 }
 
 .description h3 {
-  margin: 36px 0 16px;
+  margin: 36px 0 14px;
   font-family: var(--font-head);
   font-size: 20px;
   font-weight: 700;
@@ -740,6 +740,11 @@ ol {
   border-bottom: 1px solid var(--gray-line);
   font-size: 15px;
   color: #3A3A3A;
+}
+
+/* baris pertama tanpa jarak atas, supaya dekat dengan judul */
+.check-list li:first-child {
+  padding-top: 0;
 }
 
 .check-list li:last-child {

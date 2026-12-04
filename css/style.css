@@ -72,12 +72,13 @@ ol {
   outline-offset: 3px;
 }
 
-/* bikin konten ada di tengah dengan jarak di kiri dan kanan */
+/* bikin konten ada di tengah dengan jarak di kiri dan kanan.
+   max-width dibuat lebar supaya di layar besar jarak ke pinggir tidak terlalu jauh */
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 56px;
 }
 
 /* judul besar miring huruf kapital, contohnya "DATA YOU CAN TRUST." */

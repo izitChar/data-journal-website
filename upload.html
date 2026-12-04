@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Upload Dataset | Data Journal</title>
   <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
-  <!-- font dari Google Fonts (Inter untuk teks biasa, Inter Tight untuk judul) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,700;0,800;1,800&display=swap">
@@ -13,7 +12,7 @@
 </head>
 <body>
 
-  <!-- header (sama di semua halaman) -->
+  <!-- header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
@@ -25,7 +24,6 @@
         <img src="assets/icons/menu.svg" alt="">
       </button>
 
-      <!-- halaman upload dibuka lewat tombol hitam, jadi tidak ada link menu yang active -->
       <nav class="site-nav" id="site-nav">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -42,7 +40,6 @@
 
   <main>
 
-    <!-- judul halaman -->
     <section class="page-intro">
       <div class="container page-intro-inner">
         <div>
@@ -53,21 +50,21 @@
       </div>
     </section>
 
-    <!-- form upload -->
+    <!-- form -->
     <section class="section">
       <div class="container">
 
-        <!-- novalidate: validasi bawaan browser dimatikan, semua dicek di upload.js -->
+        <!-- novalidate, validasinya di upload.js -->
         <form class="upload-form" id="upload-form" novalidate>
 
-          <!-- 1. input email -->
+          <!-- email -->
           <div class="field">
             <label for="email">Email address <span class="req">*</span></label>
             <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" aria-describedby="email-error">
             <p class="field-error" id="email-error"></p>
           </div>
 
-          <!-- 2. input teks -->
+          <!-- nama dataset -->
           <div class="field">
             <label for="dataset-name">Dataset name <span class="req">*</span></label>
             <input type="text" id="dataset-name" name="dataset-name" placeholder="e.g. Jakarta Air Quality 2025" aria-describedby="dataset-name-hint dataset-name-error">
@@ -75,7 +72,7 @@
             <p class="field-error" id="dataset-name-error"></p>
           </div>
 
-          <!-- 3. dropdown (select) -->
+          <!-- license -->
           <div class="field">
             <label for="license">License <span class="req">*</span></label>
             <select id="license" name="license" aria-describedby="license-error">
@@ -89,21 +86,20 @@
             <p class="field-error" id="license-error"></p>
           </div>
 
-          <!-- 4. upload file. input aslinya disembunyikan, yang kelihatan kotak drop-nya -->
+          <!-- file (input aslinya di-hide) -->
           <div class="field">
             <span class="field-label" id="file-label">Dataset file <span class="req">*</span></span>
             <label class="file-drop" for="dataset-file">
               <img src="assets/icons/upload.svg" alt="">
               <span class="file-drop-text">Drag and drop your file here, or <u>browse</u></span>
               <span class="file-drop-hint">CSV, JSON, Parquet, or ZIP up to 2 GB</span>
-              <!-- nama file yang dipilih ditulis di sini oleh upload.js -->
               <span class="file-name" id="file-name"></span>
             </label>
             <input type="file" id="dataset-file" name="dataset-file" class="visually-hidden" accept=".csv,.json,.parquet,.zip" aria-labelledby="file-label" aria-describedby="file-error">
             <p class="field-error" id="file-error"></p>
           </div>
 
-          <!-- 5. radio button, pilih salah satu -->
+          <!-- visibility -->
           <fieldset class="field">
             <legend>Visibility <span class="req">*</span></legend>
             <div class="choice-group">
@@ -125,7 +121,7 @@
             <p class="field-error" id="visibility-error"></p>
           </fieldset>
 
-          <!-- 6. checkbox persetujuan, dua-duanya wajib dicentang -->
+          <!-- persetujuan -->
           <div class="field">
             <label class="check">
               <input type="checkbox" id="agree-terms" name="agree-terms">
@@ -143,7 +139,6 @@
             Upload Dataset
           </button>
 
-          <!-- pesan sukses, muncul kalau semua isian sudah benar -->
           <p class="form-success" id="form-success" role="status" hidden></p>
         </form>
 
@@ -152,7 +147,7 @@
 
   </main>
 
-  <!-- footer (sama di semua halaman) -->
+  <!-- footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
@@ -189,7 +184,6 @@
     </div>
   </footer>
 
-  <!-- script untuk menu di HP, lalu validasi form upload -->
   <script src="js/main.js"></script>
   <script src="js/upload.js"></script>
 </body>

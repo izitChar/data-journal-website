@@ -1,4 +1,4 @@
-// upload.js khusus halaman upload: validasi form dan kotak drag and drop
+// validasi form upload + drag & drop
 
 const form = document.getElementById("upload-form");
 const emailInput = document.getElementById("email");
@@ -13,13 +13,12 @@ const agreeLicense = document.getElementById("agree-license");
 const successMsg = document.getElementById("form-success");
 
 const allowedTypes = ["csv", "json", "parquet", "zip"];
-const maxSize = 2 * 1024 * 1024 * 1024; // 2 GB dalam byte
+const maxSize = 2 * 1024 * 1024 * 1024; // 2GB
 
 
-// fungsi cek per field.
-// setiap fungsi mengembalikan pesan error, atau "" kalau isinya sudah benar
+// tiap fungsi return pesan error, kosong kalo udah bener
 
-// validasi 1: email wajib diisi dan formatnya nama@domain.com
+// 1. email
 function checkEmail() {
   const value = emailInput.value.trim();
   if (value === "") {
@@ -28,7 +27,7 @@ function checkEmail() {
 
   const at = value.indexOf("@");
   const domain = value.slice(at + 1);
-  // @ cuma boleh satu, tidak boleh di awal, dan setelah @ harus ada titik
+  // cek @ sama titiknya (ga pake regex)
   const formatOk =
     at > 0 &&
     at === value.lastIndexOf("@") &&
@@ -42,7 +41,7 @@ function checkEmail() {
   return "";
 }
 
-// validasi 2: nama dataset wajib diisi, panjangnya 3 sampai 80 karakter
+// 2. nama dataset (3-80 karakter)
 function checkName() {
   const value = nameInput.value.trim();
   if (value === "") {
@@ -54,7 +53,7 @@ function checkName() {
   return "";
 }
 
-// validasi 3: lisensi harus dipilih (opsi pertama nilainya kosong)
+// 3. license
 function checkLicense() {
   if (licenseSelect.value === "") {
     return "Choose the license for this dataset.";
@@ -62,14 +61,13 @@ function checkLicense() {
   return "";
 }
 
-// validasi 4: file wajib ada, formatnya csv/json/parquet/zip, ukurannya maksimal 2 GB
+// 4. file: csv/json/parquet/zip, max 2GB
 function checkFile() {
   const file = fileInput.files[0];
   if (!file) {
     return "Choose a file to upload.";
   }
 
-  // ambil ekstensi dari nama file, misalnya "data.csv" jadi "csv"
   const extension = file.name.split(".").pop().toLowerCase();
   if (!allowedTypes.includes(extension)) {
     return "This file type isn't supported. Use CSV, JSON, Parquet, or ZIP.";
@@ -80,7 +78,7 @@ function checkFile() {
   return "";
 }
 
-// validasi 5: salah satu visibility (public / private) harus dipilih
+// 5. visibility
 function checkVisibility() {
   for (const radio of visibilityRadios) {
     if (radio.checked) {
@@ -90,7 +88,7 @@ function checkVisibility() {
   return "Choose Public or Private.";
 }
 
-// validasi 6: dua checkbox persetujuan harus dicentang semua
+// 6. checkbox persetujuan
 function checkAgreement() {
   if (!agreeTerms.checked || !agreeLicense.checked) {
     return "Tick both boxes to upload your dataset.";
@@ -99,7 +97,6 @@ function checkAgreement() {
 }
 
 
-// fields: daftar field, fungsi cek, elemen input, dan tempat pesan error
 const fields = [
   { check: checkEmail, input: emailInput, error: "email-error" },
   { check: checkName, input: nameInput, error: "dataset-name-error" },
@@ -109,7 +106,7 @@ const fields = [
   { check: checkAgreement, input: agreeTerms, error: "agree-error" },
 ];
 
-// jalankan cek satu field, lalu tulis hasilnya di bawah field tersebut
+// tampilin error di bawah field
 function validate(field) {
   const message = field.check();
   const box = field.input.closest(".field");
@@ -122,7 +119,7 @@ function validate(field) {
 }
 
 
-// teks dicek waktu user keluar dari kolom (blur), bukan waktu masih mengetik
+// teks dicek pas blur, biar ga error waktu masih ngetik
 emailInput.addEventListener("blur", function () {
   if (emailInput.value !== "") validate(fields[0]);
 });
@@ -130,7 +127,7 @@ nameInput.addEventListener("blur", function () {
   if (nameInput.value !== "") validate(fields[1]);
 });
 
-// kalau sedang error, pesan langsung hilang begitu isinya sudah benar
+// errornya ilang kalo udah bener
 emailInput.addEventListener("input", function () {
   if (emailInput.closest(".field").classList.contains("has-error")) validate(fields[0]);
 });
@@ -138,7 +135,6 @@ nameInput.addEventListener("input", function () {
   if (nameInput.closest(".field").classList.contains("has-error")) validate(fields[1]);
 });
 
-// select, radio, dan checkbox langsung dicek waktu diganti
 licenseSelect.addEventListener("change", function () {
   validate(fields[2]);
 });
@@ -154,16 +150,15 @@ visibilityRadios.forEach(function (radio) {
 });
 
 
-// kotak file
+// drag & drop
 
-// tulis nama dan ukuran file yang dipilih, lalu langsung dicek
 function showFile() {
   const file = fileInput.files[0];
   fileName.textContent = file ? file.name + " (" + formatSize(file.size) + ")" : "";
   validate(fields[3]);
 }
 
-// ubah byte jadi KB / MB / GB supaya mudah dibaca
+// byte -> KB/MB/GB
 function formatSize(bytes) {
   if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
   if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + " MB";
@@ -172,9 +167,8 @@ function formatSize(bytes) {
 
 fileInput.addEventListener("change", showFile);
 
-// file ditarik ke atas kotak: kotak jadi biru
 fileDrop.addEventListener("dragover", function (event) {
-  event.preventDefault(); // supaya browser tidak membuka file-nya
+  event.preventDefault(); // biar file ga kebuka di browser
   fileDrop.classList.add("is-dragover");
 });
 
@@ -182,7 +176,6 @@ fileDrop.addEventListener("dragleave", function () {
   fileDrop.classList.remove("is-dragover");
 });
 
-// file dilepas di kotak: masukkan ke input file
 fileDrop.addEventListener("drop", function (event) {
   event.preventDefault();
   fileDrop.classList.remove("is-dragover");
@@ -193,12 +186,11 @@ fileDrop.addEventListener("drop", function (event) {
 });
 
 
-// waktu tombol Upload Dataset diklik
+// submit
 
 form.addEventListener("submit", function (event) {
-  event.preventDefault(); // halaman tidak di-reload
+  event.preventDefault();
 
-  // cek semua field sekaligus supaya semua error kelihatan
   let allValid = true;
   fields.forEach(function (field) {
     if (!validate(field)) {
@@ -208,15 +200,14 @@ form.addEventListener("submit", function (event) {
 
   if (!allValid) {
     successMsg.hidden = true;
-    // pindah ke field pertama yang salah
+    // scroll ke error pertama
     const firstError = form.querySelector(".has-error");
     firstError.scrollIntoView({ block: "center" });
     firstError.querySelector("input, select").focus({ preventScroll: true });
     return;
   }
 
-  // semua benar: tampilkan pesan sukses lalu kosongkan form
-  // isi pesannya beda untuk public dan private
+  // sukses, terus reset form
   const datasetName = nameInput.value.trim();
   const isPublic = form.querySelector('input[name="visibility"]:checked').value === "public";
   successMsg.textContent = isPublic

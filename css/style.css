@@ -1,7 +1,6 @@
-/* stylesheet Data Journal, dipakai di semua halaman */
+/* style buat semua halaman */
 
-/* warna, font, dan ukuran disimpan sebagai variabel supaya semua halaman pakai nilai yang sama.
-   warnanya sama dengan color style di file Figma */
+/* warna & font, samain sama color style di figma */
 :root {
   --ink: #0D0D0D;
   --paper: #FFFFFF;
@@ -23,9 +22,9 @@
   --header-height: 80px;
 }
 
-/* reset dasar */
+/* reset */
 html {
-  scroll-behavior: smooth; /* scroll halus waktu klik link ke bagian lain di halaman */
+  scroll-behavior: smooth;
 }
 
 *,
@@ -45,7 +44,7 @@ body {
 
 img {
   display: block;
-  max-width: 100%; /* gambar tidak pernah lebih lebar dari kotaknya */
+  max-width: 100%;
 }
 
 a {
@@ -68,14 +67,13 @@ ol {
   list-style: none;
 }
 
-/* garis biru waktu pindah-pindah elemen pakai tombol Tab */
+/* outline pas pake tab */
 :focus-visible {
   outline: 3px solid var(--cobalt);
   outline-offset: 3px;
 }
 
-/* bikin konten ada di tengah dengan jarak di kiri dan kanan.
-   max-width dibuat lebar supaya di layar besar jarak ke pinggir tidak terlalu jauh */
+/* biar konten di tengah */
 .container {
   width: 100%;
   max-width: 1600px;
@@ -83,7 +81,7 @@ ol {
   padding: 0 56px;
 }
 
-/* judul besar miring huruf kapital, contohnya "DATA YOU CAN TRUST." */
+/* judul gede miring */
 .display {
   font-family: var(--font-head);
   font-weight: 800;
@@ -93,7 +91,7 @@ ol {
   text-transform: uppercase;
 }
 
-/* label kecil biru di atas judul */
+/* label kecil biru */
 .overline {
   margin-bottom: 12px;
   font-size: 12px;
@@ -111,7 +109,7 @@ ol {
   gap: 8px;
   padding: 14px 26px;
   border: 1.5px solid var(--ink);
-  border-radius: 999px; /* sudutnya bulat penuh */
+  border-radius: 999px;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -128,7 +126,7 @@ ol {
   color: var(--paper);
 }
 
-/* file ikonnya hitam, invert bikin jadi putih di tombol gelap */
+/* ikonnya item, di-invert biar jadi putih */
 .btn-primary img {
   filter: invert(1);
 }
@@ -153,9 +151,9 @@ ol {
   font-size: 14px;
 }
 
-/* header dan navigasi */
+/* header */
 .site-header {
-  position: sticky; /* header tetap di atas waktu di-scroll */
+  position: sticky;
   top: 0;
   z-index: 10;
   background-color: var(--paper);
@@ -185,7 +183,7 @@ ol {
   height: 34px;
 }
 
-/* taruh link menu pas di tengah header */
+/* menu di tengah */
 .site-nav ul {
   position: absolute;
   top: 50%;
@@ -205,14 +203,14 @@ ol {
   transition: color 0.2s, border-color 0.2s;
 }
 
-/* garis bawah waktu hover dan untuk halaman yang lagi dibuka */
+/* garis bawah pas hover / halaman aktif */
 .site-nav ul a:hover,
 .site-nav ul a.active {
   color: var(--ink);
   border-color: var(--cobalt);
 }
 
-/* tombol hamburger disembunyikan di desktop, lihat bagian mobile di bawah */
+/* hamburger cuma buat hp */
 .nav-toggle {
   display: none;
   padding: 8px;
@@ -227,12 +225,11 @@ ol {
   height: 22px;
 }
 
-/* home: bagian hero */
+/* home - hero */
 .hero {
   padding: 72px 0 88px;
 }
 
-/* dua kolom, sisi teks sedikit lebih lebar */
 .hero-inner {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -252,7 +249,6 @@ ol {
   font-weight: 500;
 }
 
-/* titik biru di depan teks pill */
 .pill::before {
   content: "";
   width: 8px;
@@ -262,7 +258,7 @@ ol {
 }
 
 .hero h1 {
-  font-size: clamp(52px, 8vw, 104px); /* ikut membesar sesuai layar, minimal 52px dan maksimal 104px */
+  font-size: clamp(52px, 8vw, 104px); /* min 52px max 104px */
 }
 
 .hero-lead {
@@ -279,7 +275,7 @@ ol {
   margin-top: 36px;
 }
 
-/* kotak biru berisi angka */
+/* kotak biru angka */
 .hero-panel {
   padding: 44px 40px;
   border-radius: 28px;
@@ -316,12 +312,11 @@ ol {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* layout section yang dipakai bersama */
+/* section */
 .section {
   padding: 80px 0;
 }
 
-/* judul di kiri, link di kanan */
 .section-head {
   display: flex;
   align-items: flex-end;
@@ -344,7 +339,7 @@ ol {
   color: var(--cobalt);
 }
 
-/* card dataset */
+/* card */
 .dataset-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -358,7 +353,7 @@ ol {
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
-/* card naik sedikit dan muncul bayangan waktu di-hover */
+/* efek hover card */
 .dataset-card:hover {
   transform: translateY(-4px);
   border-color: var(--ink);
@@ -407,7 +402,7 @@ ol {
 }
 
 .dataset-card p {
-  flex-grow: 1; /* dorong baris ukuran/download ke bawah supaya semua card sejajar */
+  flex-grow: 1; /* biar bagian bawah card rata */
   font-size: 14px;
   color: var(--gray-text);
 }
@@ -433,7 +428,7 @@ ol {
   height: 16px;
 }
 
-/* versi biru dari card (card pertama) */
+/* card biru */
 .dataset-card.is-featured {
   background-color: var(--cobalt);
   border-color: var(--cobalt);
@@ -472,7 +467,7 @@ ol {
   color: var(--gray-text);
 }
 
-/* setiap baris pakai 4 kolom yang sama: peringkat, nama, datasets, downloads */
+/* 4 kolom: rank, nama, datasets, downloads */
 .lb-row {
   display: grid;
   grid-template-columns: 64px 1fr 90px 100px;
@@ -493,7 +488,7 @@ ol {
   color: var(--gray-text);
 }
 
-/* baris kontributor jadi abu-abu waktu di-hover (judul kolom tidak ikut) */
+/* hover baris, header ga ikut */
 ol .lb-row:hover {
   border-radius: var(--radius);
   background-color: var(--gray-soft);
@@ -517,7 +512,7 @@ ol .lb-row:hover {
   gap: 14px;
 }
 
-/* avatar bulat berisi inisial */
+/* avatar inisial */
 .avatar {
   display: grid;
   place-items: center;
@@ -549,19 +544,17 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
-/* angka ditaruh di tengah kolom, sejajar dengan judul kolomnya */
 .lb-num {
   text-align: center;
   font-weight: 600;
 }
 
-/* explore: judul halaman */
+/* explore */
 .page-intro {
   padding: 72px 0 48px;
   border-bottom: 1px solid var(--gray-line);
 }
 
-/* judul di kiri, deskripsi dan link kategori di kanan */
 .page-intro-inner {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -577,7 +570,7 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
-/* link kategori bentuknya seperti tombol kecil */
+/* link kategori */
 .category-links {
   display: flex;
   flex-wrap: wrap;
@@ -600,10 +593,9 @@ ol .lb-row:hover {
   color: var(--paper);
 }
 
-/* explore: satu section per kategori */
 .category-section {
   padding-top: 64px;
-  scroll-margin-top: var(--header-height); /* supaya judul tidak ketutup header waktu lompat dari link kategori */
+  scroll-margin-top: var(--header-height); /* biar judul ga ketutup header */
 }
 
 .category-section:last-of-type {
@@ -625,7 +617,6 @@ ol .lb-row:hover {
   letter-spacing: -0.01em;
 }
 
-/* jumlah dataset di sebelah judul kategori */
 .count {
   padding: 3px 12px;
   border-radius: 999px;
@@ -635,7 +626,7 @@ ol .lb-row:hover {
   background-color: var(--gray-soft);
 }
 
-/* detail: bagian judul */
+/* detail */
 .detail-head {
   padding: 40px 0 56px;
   border-bottom: 1px solid var(--gray-line);
@@ -655,7 +646,6 @@ ol .lb-row:hover {
   text-decoration: underline;
 }
 
-/* halaman yang sedang dibuka ditebalkan */
 .breadcrumb [aria-current="page"] {
   font-weight: 600;
   color: var(--ink);
@@ -675,7 +665,6 @@ ol .lb-row:hover {
   font-size: clamp(48px, 8vw, 96px);
 }
 
-/* uploader dan tanggal update sejajar, dipisah garis */
 .detail-meta {
   display: flex;
   flex-wrap: wrap;
@@ -701,7 +690,7 @@ ol .lb-row:hover {
   height: 22px;
 }
 
-/* detail: deskripsi kiri, kotak aksi kanan */
+/* deskripsi kiri, kotak download kanan */
 .detail-body {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
@@ -731,7 +720,6 @@ ol .lb-row:hover {
   font-weight: 700;
 }
 
-/* list "what's inside": garis antar baris, tanpa padding kiri supaya sejajar dengan judul */
 .check-list {
   max-width: 680px;
 }
@@ -746,7 +734,6 @@ ol .lb-row:hover {
   color: #3A3A3A;
 }
 
-/* baris pertama tanpa jarak atas, supaya dekat dengan judul */
 .check-list li:first-child {
   padding-top: 0;
 }
@@ -755,7 +742,7 @@ ol .lb-row:hover {
   border-bottom: 0;
 }
 
-/* lingkaran biru muda berisi ikon centang */
+/* icon centang */
 .check-list li::before {
   content: "";
   flex-shrink: 0;
@@ -765,7 +752,7 @@ ol .lb-row:hover {
   background: #EEF1FF url("../assets/icons/check-blue.svg") center / 16px no-repeat;
 }
 
-/* kotak download, ikut turun waktu di-scroll (sticky) */
+/* kotak download (sticky) */
 .action-card {
   position: sticky;
   top: calc(var(--header-height) + 24px);
@@ -798,7 +785,7 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
-/* tombol save setelah diklik jadi hitam */
+/* tombol save pas udah di-save */
 .save-btn.is-saved {
   background-color: var(--ink);
   color: var(--paper);
@@ -815,7 +802,7 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
-/* about: judul halaman */
+/* about */
 .about-hero {
   padding: 72px 0 72px;
 }
@@ -831,12 +818,11 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
-/* section dengan jarak atas bawah lebih kecil */
 .section-tight {
   padding: 24px 0;
 }
 
-/* about: kotak misi selebar halaman */
+/* kotak misi */
 .mission-card {
   padding: 64px 56px;
   border-radius: 28px;
@@ -857,7 +843,6 @@ ol .lb-row:hover {
   letter-spacing: -0.01em;
 }
 
-/* "what drives us" di bagian bawah kotak misi, dipisah garis tipis */
 .mission-drive {
   max-width: 760px;
   margin-top: 40px;
@@ -871,7 +856,7 @@ ol .lb-row:hover {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* about: timeline sejarah, tahun di kiri dan cerita di kanan */
+/* timeline */
 .timeline li {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -894,7 +879,7 @@ ol .lb-row:hover {
   letter-spacing: -0.03em;
 }
 
-/* tahun paling baru diberi warna biru */
+/* tahun terakhir biru */
 .timeline li:last-child .year {
   color: var(--cobalt);
 }
@@ -910,7 +895,7 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
-/* about: tiga kartu nilai */
+/* kartu values */
 .values-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -929,7 +914,6 @@ ol .lb-row:hover {
   border-color: var(--ink);
 }
 
-/* lingkaran hitam berisi ikon putih */
 .value-icon {
   display: grid;
   place-items: center;
@@ -958,7 +942,7 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
-/* about: tim */
+/* team */
 .section-note {
   max-width: 340px;
   color: var(--gray-text);
@@ -970,7 +954,7 @@ ol .lb-row:hover {
   gap: 24px;
 }
 
-/* kotak foto, isinya inisial nama karena belum ada foto asli */
+/* foto masih pake inisial */
 .team-photo {
   display: grid;
   place-items: center;
@@ -1002,7 +986,7 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
-/* upload: form satu kolom, lebarnya dibatasi supaya kolom isian tidak terlalu panjang */
+/* upload */
 .upload-form {
   max-width: 720px;
   display: flex;
@@ -1010,7 +994,6 @@ ol .lb-row:hover {
   gap: 28px;
 }
 
-/* satu field = label, input, lalu pesan error */
 .field {
   display: flex;
   flex-direction: column;
@@ -1033,7 +1016,6 @@ ol .lb-row:hover {
   padding: 0;
 }
 
-/* tanda bintang untuk field wajib */
 .req {
   color: var(--cobalt);
 }
@@ -1057,7 +1039,7 @@ ol .lb-row:hover {
   color: var(--gray-mid);
 }
 
-/* panah bawaan select diganti ikon sendiri supaya sama di semua browser */
+/* ganti panah select bawaan */
 .field select {
   appearance: none;
   padding-right: 48px;
@@ -1077,7 +1059,6 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
-/* pesan error kosong tidak makan tempat */
 .field-error {
   font-size: 13px;
   font-weight: 500;
@@ -1088,7 +1069,7 @@ ol .lb-row:hover {
   display: none;
 }
 
-/* class has-error ditambahkan oleh upload.js kalau isinya salah */
+/* has-error dari upload.js */
 .field.has-error input[type="email"],
 .field.has-error input[type="text"],
 .field.has-error select,
@@ -1096,7 +1077,7 @@ ol .lb-row:hover {
   border-color: var(--red);
 }
 
-/* input yang disembunyikan tapi tetap bisa dibaca screen reader */
+/* hidden tapi tetep kebaca screen reader */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -1106,7 +1087,7 @@ ol .lb-row:hover {
   white-space: nowrap;
 }
 
-/* kotak drag and drop file */
+/* drag & drop */
 .file-drop {
   display: flex;
   flex-direction: column;
@@ -1126,14 +1107,12 @@ ol .lb-row:hover {
   margin-bottom: 6px;
 }
 
-/* is-dragover ditambahkan upload.js waktu file sedang ditarik ke atas kotak */
 .file-drop:hover,
 .file-drop.is-dragover {
   border-color: var(--cobalt);
   background-color: var(--blue-soft);
 }
 
-/* input file-nya tersembunyi, jadi garis fokus dipindah ke kotak ini */
 .field:focus-within .file-drop {
   border-color: var(--cobalt);
 }
@@ -1166,7 +1145,7 @@ ol .lb-row:hover {
   display: none;
 }
 
-/* pilihan public / private dibuat seperti kartu */
+/* public / private */
 .choice-group {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1188,7 +1167,6 @@ ol .lb-row:hover {
   border-color: var(--ink);
 }
 
-/* kartu yang dipilih jadi biru */
 .choice:has(input:checked) {
   border-color: var(--cobalt);
   background-color: var(--blue-soft);
@@ -1209,7 +1187,6 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
-/* warna radio dan checkbox bawaan diganti biru */
 .choice input,
 .check input {
   flex-shrink: 0;
@@ -1220,7 +1197,6 @@ ol .lb-row:hover {
   cursor: pointer;
 }
 
-/* checkbox persetujuan, teksnya tidak tebal seperti label biasa */
 .field .check {
   display: flex;
   align-items: flex-start;
@@ -1235,7 +1211,7 @@ ol .lb-row:hover {
   padding: 16px 32px;
 }
 
-/* pesan sukses setelah form lolos semua validasi */
+/* pesan sukses */
 .form-success {
   padding: 16px 20px;
   border-radius: 12px;
@@ -1303,8 +1279,7 @@ ol .lb-row:hover {
   font-size: 13px;
 }
 
-/* tablet: hero, leaderboard, judul explore, isi detail, dan kartu nilai about jadi satu kolom.
-   card dataset dan kartu tim jadi 2 per baris */
+/* tablet */
 @media (max-width: 1023px) {
   .hero-inner,
   .leaderboard-wrap,
@@ -1326,14 +1301,14 @@ ol .lb-row:hover {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* kotak download pindah ke atas deskripsi dan tidak sticky lagi */
+  /* kotak download pindah ke atas */
   .action-card {
     position: static;
     order: -1;
   }
 }
 
-/* mobile, layar di bawah 768px */
+/* hp (< 768px) */
 @media (max-width: 767px) {
   :root {
     --header-height: 68px;
@@ -1347,7 +1322,7 @@ ol .lb-row:hover {
     display: block;
   }
 
-  /* menu jadi dropdown di bawah header, tersembunyi sampai tombolnya diklik */
+  /* menu jadi dropdown */
   .site-nav {
     display: none;
     position: absolute;
@@ -1362,7 +1337,7 @@ ol .lb-row:hover {
     box-shadow: var(--shadow);
   }
 
-  /* class is-open ditambahkan oleh main.js */
+  /* is-open dari main.js */
   .site-nav.is-open {
     display: flex;
   }
@@ -1415,7 +1390,7 @@ ol .lb-row:hover {
   }
 
   .dataset-grid {
-    grid-template-columns: 1fr; /* satu card per baris */
+    grid-template-columns: 1fr;
   }
 
   .page-intro {
@@ -1442,7 +1417,6 @@ ol .lb-row:hover {
     gap: 16px;
   }
 
-  /* garis pemisah tidak perlu karena tanggal turun ke bawah */
   .updated {
     padding-left: 0;
     border-left: 0;
@@ -1472,7 +1446,6 @@ ol .lb-row:hover {
     align-self: stretch;
   }
 
-  /* tahun pindah ke atas ceritanya */
   .timeline li {
     grid-template-columns: 1fr;
     gap: 10px;
@@ -1491,7 +1464,7 @@ ol .lb-row:hover {
     font-size: 40px;
   }
 
-  /* tidak cukup tempat untuk 4 kolom, jadi kolom Datasets disembunyikan */
+  /* kolom datasets di-hide, ga muat */
   .lb-row {
     grid-template-columns: 40px 1fr 64px;
     gap: 12px;

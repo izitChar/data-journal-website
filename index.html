@@ -5,16 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Data Journal | Open Datasets for Everyone</title>
   <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
-  <!-- font dari Google Fonts (Inter untuk teks biasa, Inter Tight untuk judul) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,700;0,800;1,800&display=swap">
-  <!-- satu file CSS dipakai di semua halaman -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- header (sama di semua halaman) -->
+  <!-- header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
@@ -22,12 +20,11 @@
         <span>Data Journal</span>
       </a>
 
-      <!-- tombol hamburger, cuma muncul kalau layar di bawah 768px -->
+      <!-- hamburger (hp) -->
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <img src="assets/icons/menu.svg" alt="">
       </button>
 
-      <!-- navigasi utama, class "active" menandai halaman yang lagi dibuka -->
       <nav class="site-nav" id="site-nav">
         <ul>
           <li><a href="index.html" class="active" aria-current="page">Home</a></li>
@@ -44,10 +41,9 @@
 
   <main>
 
-    <!-- bagian intro (hero) -->
+    <!-- hero -->
     <section class="hero">
       <div class="container hero-inner">
-        <!-- sisi kiri: judul dan tombol -->
         <div>
           <p class="pill">12,400+ open datasets &middot; 100% free</p>
           <h1 class="display">Data you<br>can trust.</h1>
@@ -64,7 +60,7 @@
           </div>
         </div>
 
-        <!-- sisi kanan: kotak biru berisi angka-angka tentang Data Journal -->
+        <!-- kotak biru -->
         <div class="hero-panel">
           <h2>Data Journal in numbers</h2>
           <ul class="hero-stats">
@@ -76,7 +72,7 @@
       </div>
     </section>
 
-    <!-- dataset unggulan -->
+    <!-- featured -->
     <section class="section">
       <div class="container">
         <div class="section-head">
@@ -84,9 +80,7 @@
           <a href="explore.html" class="link-arrow">See all datasets &rarr;</a>
         </div>
 
-        <!-- semua card mengarah ke halaman detail dataset -->
         <div class="dataset-grid">
-          <!-- card pertama pakai gaya biru "is-featured" -->
           <article class="dataset-card is-featured">
             <a href="detail.html">
               <div class="card-top">
@@ -135,7 +129,7 @@
       </div>
     </section>
 
-    <!-- leaderboard: 5 kontributor teratas bulan ini -->
+    <!-- leaderboard -->
     <section class="section">
       <div class="container leaderboard-wrap">
         <div class="leaderboard-intro">
@@ -145,7 +139,6 @@
         </div>
 
         <div>
-          <!-- judul kolom -->
           <div class="lb-row lb-head" aria-hidden="true">
             <span>#</span>
             <span>Contributor</span>
@@ -153,7 +146,6 @@
             <span class="lb-num">Downloads</span>
           </div>
 
-          <!-- angka peringkat 1 berwarna biru (is-top), kolom Datasets disembunyikan di HP -->
           <ol>
             <li class="lb-row is-top">
               <span class="lb-rank">01</span>
@@ -222,7 +214,7 @@
 
   </main>
 
-  <!-- footer (sama di semua halaman) -->
+  <!-- footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
@@ -234,7 +226,6 @@
           <p>Open datasets shared by the community, free for everyone.</p>
         </div>
 
-        <!-- kolom-kolom link -->
         <div class="footer-links">
           <div>
             <h4>Pages</h4>
@@ -260,7 +251,6 @@
     </div>
   </footer>
 
-  <!-- script untuk menu di HP -->
   <script src="js/main.js"></script>
 </body>
 </html>

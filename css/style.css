@@ -1045,7 +1045,8 @@ ol .lb-row:hover {
   font-size: 13px;
 }
 
-/* tablet: hero, leaderboard, judul explore, dan isi detail jadi satu kolom, card jadi 2 per baris */
+/* tablet: hero, leaderboard, judul explore, isi detail, dan kartu nilai about jadi satu kolom.
+   card dataset dan kartu tim jadi 2 per baris */
 @media (max-width: 1023px) {
   .hero-inner,
   .leaderboard-wrap,

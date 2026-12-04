@@ -5,8 +5,8 @@ const saveIcon = saveBtn.querySelector("img");
 const saveText = saveBtn.querySelector("span");
 const saveCount = document.getElementById("save-count");
 
-// jumlah save awal, diambil dari angka di halaman (koma dibuang dulu)
-let saves = Number(saveCount.textContent.replace(",", ""));
+// jumlah save awal, diambil dari angka di halaman (semua koma dibuang dulu)
+let saves = Number(saveCount.textContent.replace(/,/g, ""));
 let isSaved = false;
 
 saveBtn.addEventListener("click", function () {

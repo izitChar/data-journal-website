@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Data Journal</title>
+  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <!-- font dari Google Fonts (Inter untuk teks biasa, Inter Tight untuk judul) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,700;0,800;1,800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- header (sama di semua halaman) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo-mark.svg" alt="">
+        <span>Data Journal</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <img src="assets/icons/menu.svg" alt="">
+      </button>
+
+      <!-- di halaman ini yang active adalah About Us -->
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="about.html" class="active" aria-current="page">About Us</a></li>
+        </ul>
+        <a href="upload.html" class="btn btn-primary btn-sm">
+          <img src="assets/icons/upload.svg" alt="">
+          Upload Dataset
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- judul halaman dan latar belakang singkat -->
+    <section class="about-hero">
+      <div class="container">
+        <p class="overline">About us</p>
+        <h1 class="display">Data should<br>be open.</h1>
+        <p class="about-lead">
+          Data Journal started because finding clean, free datasets took far too long.
+          We wanted one place where every dataset comes with documentation and a clear license,
+          so people can spend their time using data instead of hunting for it.
+        </p>
+      </div>
+    </section>
+
+    <!-- misi (kiri, biru) dan alasan kami (kanan, abu-abu) -->
+    <section class="section section-tight">
+      <div class="container mission-grid">
+        <div class="mission-card">
+          <p class="overline">Our mission</p>
+          <p class="mission-text">Lower the barrier to data access and empower the next generation of data scientists, engineers, and researchers.</p>
+        </div>
+        <div class="drive-card">
+          <p class="overline">What drives us</p>
+          <p>We have all lost days cleaning messy files or chasing broken download links. Every dataset on Data Journal is documented, licensed, and reviewed by curators, so that time goes into training models and writing research instead.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- sejarah singkat, dibuat timeline ke bawah -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="display">Our story</h2>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <span class="year">2022</span>
+            <div>
+              <h3>A shared spreadsheet</h3>
+              <p>Four data science students started listing the clean, free datasets they kept searching for.</p>
+            </div>
+          </li>
+          <li>
+            <span class="year">2023</span>
+            <div>
+              <h3>The first 100 datasets</h3>
+              <p>Classmates began contributing. Every dataset got a readme and a license check.</p>
+            </div>
+          </li>
+          <li>
+            <span class="year">2024</span>
+            <div>
+              <h3>Community review</h3>
+              <p>Peer review arrived, so every dataset is now checked by at least three curators.</p>
+            </div>
+          </li>
+          <!-- tahun terakhir warnanya biru (lihat style.css) -->
+          <li>
+            <span class="year">2026</span>
+            <div>
+              <h3>A home for everyone</h3>
+              <p>The website launched to connect contributors and data users in one open place.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- nilai-nilai utama: open, reliable, community-driven -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="display">What we stand for</h2>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <span class="value-icon"><img src="assets/icons/globe.svg" alt=""></span>
+            <h3>Open</h3>
+            <p>Every dataset is free to download and reuse under an open license. There are no paywalls.</p>
+          </article>
+          <article class="value-card">
+            <span class="value-icon"><img src="assets/icons/shield-check.svg" alt=""></span>
+            <h3>Reliable</h3>
+            <p>Curators review each upload, and every dataset has a readme and a version history.</p>
+          </article>
+          <article class="value-card">
+            <span class="value-icon"><img src="assets/icons/users.svg" alt=""></span>
+            <h3>Community-driven</h3>
+            <p>Contributors and reviewers decide together what gets published on the platform.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- profil tim. nama dan peran bisa diganti dengan anggota kelompok -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="display">The team</h2>
+          <p class="section-note">The four people who started Data Journal and still run it today.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-photo">AP</div>
+            <h3>Aditya Pratama</h3>
+            <p>Co-founder &amp; Data Lead</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo">NP</div>
+            <h3>Nadia Putri</h3>
+            <p>Co-founder &amp; Community</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo">KW</div>
+            <h3>Kevin Wijaya</h3>
+            <p>Platform Engineer</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo">SL</div>
+            <h3>Sarah Lim</h3>
+            <p>Head Curator</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- footer (sama di semua halaman) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="assets/images/logo-mark-white.svg" alt="">
+            <span>Data Journal</span>
+          </a>
+          <p>Open datasets shared by the community, free for everyone.</p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="explore.html">Explore</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="upload.html">Upload Dataset</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Follow</h4>
+            <ul>
+              <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://x.com" target="_blank" rel="noopener">X</a></li>
+              <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-bottom">&copy; 2026 Data Journal. Every dataset is shared under its stated license.</p>
+    </div>
+  </footer>
+
+  <!-- script untuk menu di HP -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -813,6 +813,197 @@ ol .lb-row:hover {
   color: var(--gray-text);
 }
 
+/* about: judul halaman */
+.about-hero {
+  padding: 72px 0 72px;
+}
+
+.about-hero h1 {
+  font-size: clamp(56px, 10vw, 128px);
+}
+
+.about-lead {
+  max-width: 600px;
+  margin-top: 32px;
+  font-size: 18px;
+  color: var(--gray-text);
+}
+
+/* section dengan jarak atas bawah lebih kecil */
+.section-tight {
+  padding: 24px 0;
+}
+
+/* about: misi dan alasan, dua kotak berdampingan */
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+}
+
+.mission-card,
+.drive-card {
+  padding: 48px;
+  border-radius: 28px;
+}
+
+.mission-card {
+  background-color: var(--cobalt);
+  color: var(--paper);
+}
+
+.mission-card .overline {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.mission-text {
+  font-family: var(--font-head);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.drive-card {
+  background-color: var(--gray-soft);
+}
+
+.drive-card p:last-child {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #3A3A3A;
+}
+
+/* about: timeline sejarah, tahun di kiri dan cerita di kanan */
+.timeline li {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: baseline;
+  gap: 32px;
+  padding: 28px 0;
+  border-top: 1px solid var(--gray-line);
+}
+
+.timeline li:last-child {
+  border-bottom: 1px solid var(--gray-line);
+}
+
+.year {
+  font-family: var(--font-head);
+  font-size: 48px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* tahun paling baru diberi warna biru */
+.timeline li:last-child .year {
+  color: var(--cobalt);
+}
+
+.timeline h3 {
+  margin-bottom: 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.timeline p {
+  max-width: 560px;
+  color: var(--gray-text);
+}
+
+/* about: tiga kartu nilai */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.value-card {
+  padding: 32px;
+  border: 1px solid var(--gray-line);
+  border-radius: 24px;
+  background-color: var(--paper);
+  transition: border-color 0.2s;
+}
+
+.value-card:hover {
+  border-color: var(--ink);
+}
+
+/* lingkaran hitam berisi ikon putih */
+.value-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--ink);
+}
+
+.value-icon img {
+  width: 26px;
+  height: 26px;
+  filter: invert(1);
+}
+
+.value-card h3 {
+  margin: 28px 0 10px;
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.value-card p {
+  color: var(--gray-text);
+}
+
+/* about: tim */
+.section-note {
+  max-width: 340px;
+  color: var(--gray-text);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* kotak foto, isinya inisial nama karena belum ada foto asli */
+.team-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  background-color: var(--gray-soft);
+  font-family: var(--font-head);
+  font-size: 56px;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--gray-mid);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.team-card:hover .team-photo {
+  background-color: var(--cobalt);
+  color: var(--paper);
+}
+
+.team-card h3 {
+  margin-top: 16px;
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.team-card p {
+  font-size: 14px;
+  color: var(--gray-text);
+}
+
 /* footer */
 .site-footer {
   margin-top: 40px;
@@ -883,6 +1074,15 @@ ol .lb-row:hover {
   }
 
   .dataset-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mission-grid,
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1010,6 +1210,38 @@ ol .lb-row:hover {
 
   .action-card {
     padding: 24px;
+  }
+
+  .about-hero {
+    padding: 48px 0;
+  }
+
+  .about-lead {
+    font-size: 16px;
+  }
+
+  .mission-card,
+  .drive-card {
+    padding: 32px 24px;
+  }
+
+  /* tahun pindah ke atas ceritanya */
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 0;
+  }
+
+  .year {
+    font-size: 36px;
+  }
+
+  .team-grid {
+    gap: 16px;
+  }
+
+  .team-photo {
+    font-size: 40px;
   }
 
   /* tidak cukup tempat untuk 4 kolom, jadi kolom Datasets disembunyikan */

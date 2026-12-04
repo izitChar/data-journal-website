@@ -727,20 +727,35 @@ ol {
   font-weight: 700;
 }
 
-/* list dengan tanda centang biru */
+/* list "what's inside": kotak dengan garis antar baris */
+.check-list {
+  max-width: 680px;
+  border: 1px solid var(--gray-line);
+  border-radius: var(--radius);
+}
+
 .check-list li {
-  position: relative;
-  padding-left: 30px;
-  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--gray-line);
+  font-size: 15px;
   color: #3A3A3A;
 }
 
+.check-list li:last-child {
+  border-bottom: 0;
+}
+
+/* lingkaran biru muda berisi ikon centang */
 .check-list li::before {
-  content: "\2713"; /* kode untuk tanda centang */
-  position: absolute;
-  left: 0;
-  font-weight: 700;
-  color: var(--cobalt);
+  content: "";
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #EEF1FF url("../assets/icons/check-blue.svg") center / 16px no-repeat;
 }
 
 /* kotak download, ikut turun waktu di-scroll (sticky) */

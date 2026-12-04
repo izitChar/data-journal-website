@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Data Journal | Open Datasets for Everyone</title>
   <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <!-- fonts from Google Fonts (Inter for body text, Inter Tight for headings) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,700;0,800;1,800&display=swap">
+  <!-- one stylesheet is shared by every page -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ===== Header ===== -->
+  <!-- header (same on every page) -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
@@ -20,10 +22,12 @@
         <span>Data Journal</span>
       </a>
 
+      <!-- hamburger button, only visible below 768px -->
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <img src="assets/icons/menu.svg" alt="">
       </button>
 
+      <!-- main navigation, class "active" marks the current page -->
       <nav class="site-nav" id="site-nav">
         <ul>
           <li><a href="index.html" class="active" aria-current="page">Home</a></li>
@@ -40,9 +44,10 @@
 
   <main>
 
-    <!-- ===== Intro ===== -->
+    <!-- intro / hero section -->
     <section class="hero">
       <div class="container hero-inner">
+        <!-- left side: headline and buttons -->
         <div>
           <p class="pill">12,400+ open datasets &middot; 100% free</p>
           <h1 class="display">Data you<br>can trust.</h1>
@@ -59,6 +64,7 @@
           </div>
         </div>
 
+        <!-- right side: blue box with some numbers about the platform -->
         <div class="hero-panel">
           <h2>Data Journal in numbers</h2>
           <ul class="hero-stats">
@@ -70,7 +76,7 @@
       </div>
     </section>
 
-    <!-- ===== Featured datasets ===== -->
+    <!-- featured datasets -->
     <section class="section">
       <div class="container">
         <div class="section-head">
@@ -78,7 +84,9 @@
           <a href="explore.html" class="link-arrow">See all datasets &rarr;</a>
         </div>
 
+        <!-- every card opens the dataset detail page -->
         <div class="dataset-grid">
+          <!-- first card uses the blue "is-featured" style -->
           <article class="dataset-card is-featured">
             <a href="detail.html">
               <div class="card-top">
@@ -127,7 +135,7 @@
       </div>
     </section>
 
-    <!-- ===== Leaderboard ===== -->
+    <!-- leaderboard: top 5 contributors this month -->
     <section class="section">
       <div class="container leaderboard-wrap">
         <div class="leaderboard-intro">
@@ -137,6 +145,7 @@
         </div>
 
         <div>
+          <!-- column titles -->
           <div class="lb-row lb-head" aria-hidden="true">
             <span>#</span>
             <span>Contributor</span>
@@ -144,6 +153,7 @@
             <span class="lb-num">Downloads</span>
           </div>
 
+          <!-- rank 1 gets a gray background (is-top), the Datasets column is hidden on mobile -->
           <ol>
             <li class="lb-row is-top">
               <span class="lb-rank">01</span>
@@ -212,7 +222,7 @@
 
   </main>
 
-  <!-- ===== Footer ===== -->
+  <!-- footer (same on every page) -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
@@ -224,6 +234,7 @@
           <p>Open datasets shared by the community, free for everyone.</p>
         </div>
 
+        <!-- link columns -->
         <div class="footer-links">
           <div>
             <h4>Pages</h4>
@@ -249,6 +260,7 @@
     </div>
   </footer>
 
+  <!-- script for the mobile menu -->
   <script src="js/main.js"></script>
 </body>
 </html>

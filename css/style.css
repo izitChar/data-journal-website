@@ -1,6 +1,7 @@
-/* Data Journal stylesheet */
+/* Data Journal stylesheet, used by all pages */
 
-/* ---------- Design tokens ---------- */
+/* colors, fonts and sizes saved as variables so every page uses the same values.
+   the colors are the same as the color styles in the Figma file */
 :root {
   --ink: #0D0D0D;
   --paper: #FFFFFF;
@@ -20,7 +21,7 @@
   --header-height: 80px;
 }
 
-/* ---------- Base ---------- */
+/* basic reset */
 *,
 *::before,
 *::after {
@@ -38,7 +39,7 @@ body {
 
 img {
   display: block;
-  max-width: 100%;
+  max-width: 100%; /* images never get wider than their box */
 }
 
 a {
@@ -61,11 +62,13 @@ ol {
   list-style: none;
 }
 
+/* blue outline when you move around with the Tab key */
 :focus-visible {
   outline: 3px solid var(--cobalt);
   outline-offset: 3px;
 }
 
+/* keeps the content centered with space on the left and right */
 .container {
   width: 100%;
   max-width: 1280px;
@@ -73,7 +76,7 @@ ol {
   padding: 0 40px;
 }
 
-/* Big italic uppercase headline used across the site */
+/* big italic uppercase title, like "DATA YOU CAN TRUST." */
 .display {
   font-family: var(--font-head);
   font-weight: 800;
@@ -83,6 +86,7 @@ ol {
   text-transform: uppercase;
 }
 
+/* small blue label above a title */
 .overline {
   margin-bottom: 12px;
   font-size: 12px;
@@ -92,7 +96,7 @@ ol {
   color: var(--cobalt);
 }
 
-/* ---------- Buttons ---------- */
+/* buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -100,7 +104,7 @@ ol {
   gap: 8px;
   padding: 14px 26px;
   border: 1.5px solid var(--ink);
-  border-radius: 999px;
+  border-radius: 999px; /* fully rounded */
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -117,6 +121,7 @@ ol {
   color: var(--paper);
 }
 
+/* the icon files are black, invert makes them white on the dark button */
 .btn-primary img {
   filter: invert(1);
 }
@@ -141,9 +146,9 @@ ol {
   font-size: 14px;
 }
 
-/* ---------- Header & navigation ---------- */
+/* header and navigation */
 .site-header {
-  position: sticky;
+  position: sticky; /* header stays on top while scrolling */
   top: 0;
   z-index: 10;
   background-color: var(--paper);
@@ -173,7 +178,7 @@ ol {
   height: 34px;
 }
 
-/* Links sit in the middle of the header, button on the right */
+/* put the menu links exactly in the middle of the header */
 .site-nav ul {
   position: absolute;
   top: 50%;
@@ -193,12 +198,14 @@ ol {
   transition: color 0.2s, border-color 0.2s;
 }
 
+/* underline for hover and for the page you are on */
 .site-nav ul a:hover,
 .site-nav ul a.active {
   color: var(--ink);
   border-color: var(--cobalt);
 }
 
+/* hamburger button is hidden on desktop, see the mobile part at the bottom */
 .nav-toggle {
   display: none;
   padding: 8px;
@@ -213,11 +220,12 @@ ol {
   height: 22px;
 }
 
-/* ---------- Hero (Home) ---------- */
+/* home: hero section */
 .hero {
   padding: 72px 0 88px;
 }
 
+/* two columns, the text side is a bit wider */
 .hero-inner {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -237,6 +245,7 @@ ol {
   font-weight: 500;
 }
 
+/* blue dot in front of the pill text */
 .pill::before {
   content: "";
   width: 8px;
@@ -246,7 +255,7 @@ ol {
 }
 
 .hero h1 {
-  font-size: clamp(52px, 8vw, 104px);
+  font-size: clamp(52px, 8vw, 104px); /* grows with the screen, min 52px and max 104px */
 }
 
 .hero-lead {
@@ -263,7 +272,7 @@ ol {
   margin-top: 36px;
 }
 
-/* Blue panel with platform numbers */
+/* blue box with the numbers */
 .hero-panel {
   padding: 44px 40px;
   border-radius: 28px;
@@ -300,11 +309,12 @@ ol {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* ---------- Sections ---------- */
+/* shared section layout */
 .section {
   padding: 80px 0;
 }
 
+/* title on the left, link on the right */
 .section-head {
   display: flex;
   align-items: flex-end;
@@ -327,7 +337,7 @@ ol {
   color: var(--cobalt);
 }
 
-/* ---------- Dataset card ---------- */
+/* dataset cards */
 .dataset-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -341,6 +351,7 @@ ol {
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
+/* card moves up a little and gets a shadow on hover */
 .dataset-card:hover {
   transform: translateY(-4px);
   border-color: var(--ink);
@@ -389,7 +400,7 @@ ol {
 }
 
 .dataset-card p {
-  flex-grow: 1;
+  flex-grow: 1; /* pushes the size/downloads row to the bottom so all cards line up */
   font-size: 14px;
   color: var(--gray-text);
 }
@@ -415,7 +426,7 @@ ol {
   height: 16px;
 }
 
-/* Highlighted (first) card */
+/* blue version of the card (the first one) */
 .dataset-card.is-featured {
   background-color: var(--cobalt);
   border-color: var(--cobalt);
@@ -436,7 +447,7 @@ ol {
   filter: invert(1);
 }
 
-/* ---------- Leaderboard ---------- */
+/* leaderboard */
 .leaderboard-wrap {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
@@ -454,6 +465,7 @@ ol {
   color: var(--gray-text);
 }
 
+/* every row uses the same 4 columns: rank, name, datasets, downloads */
 .lb-row {
   display: grid;
   grid-template-columns: 64px 1fr 90px 100px;
@@ -473,6 +485,7 @@ ol {
   color: var(--gray-text);
 }
 
+/* first place */
 .lb-row.is-top {
   border-bottom: 0;
   border-radius: var(--radius);
@@ -497,6 +510,7 @@ ol {
   gap: 14px;
 }
 
+/* round avatar with initials */
 .avatar {
   display: grid;
   place-items: center;
@@ -533,7 +547,7 @@ ol {
   font-weight: 600;
 }
 
-/* ---------- Footer ---------- */
+/* footer */
 .site-footer {
   margin-top: 40px;
   padding: 72px 0 36px;
@@ -592,7 +606,7 @@ ol {
   font-size: 13px;
 }
 
-/* ---------- Tablet ---------- */
+/* tablet: hero and leaderboard become one column, cards become 2 per row */
 @media (max-width: 1023px) {
   .hero-inner,
   .leaderboard-wrap {
@@ -605,7 +619,7 @@ ol {
   }
 }
 
-/* ---------- Mobile (below 768px) ---------- */
+/* mobile, screens below 768px */
 @media (max-width: 767px) {
   :root {
     --header-height: 68px;
@@ -619,6 +633,7 @@ ol {
     display: block;
   }
 
+  /* menu becomes a dropdown under the header, hidden until the button is clicked */
   .site-nav {
     display: none;
     position: absolute;
@@ -633,6 +648,7 @@ ol {
     box-shadow: var(--shadow);
   }
 
+  /* main.js adds the is-open class */
   .site-nav.is-open {
     display: flex;
   }
@@ -685,9 +701,10 @@ ol {
   }
 
   .dataset-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* one card per row */
   }
 
+  /* not enough room for 4 columns, so the Datasets column is hidden */
   .lb-row {
     grid-template-columns: 40px 1fr 64px;
     gap: 12px;

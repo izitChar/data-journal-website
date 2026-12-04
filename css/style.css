@@ -1,7 +1,7 @@
-/* Data Journal stylesheet, used by all pages */
+/* stylesheet Data Journal, dipakai di semua halaman */
 
-/* colors, fonts and sizes saved as variables so every page uses the same values.
-   the colors are the same as the color styles in the Figma file */
+/* warna, font, dan ukuran disimpan sebagai variabel supaya semua halaman pakai nilai yang sama.
+   warnanya sama dengan color style di file Figma */
 :root {
   --ink: #0D0D0D;
   --paper: #FFFFFF;
@@ -21,7 +21,7 @@
   --header-height: 80px;
 }
 
-/* basic reset */
+/* reset dasar */
 *,
 *::before,
 *::after {
@@ -39,7 +39,7 @@ body {
 
 img {
   display: block;
-  max-width: 100%; /* images never get wider than their box */
+  max-width: 100%; /* gambar tidak pernah lebih lebar dari kotaknya */
 }
 
 a {
@@ -62,13 +62,13 @@ ol {
   list-style: none;
 }
 
-/* blue outline when you move around with the Tab key */
+/* garis biru waktu pindah-pindah elemen pakai tombol Tab */
 :focus-visible {
   outline: 3px solid var(--cobalt);
   outline-offset: 3px;
 }
 
-/* keeps the content centered with space on the left and right */
+/* bikin konten ada di tengah dengan jarak di kiri dan kanan */
 .container {
   width: 100%;
   max-width: 1280px;
@@ -76,7 +76,7 @@ ol {
   padding: 0 40px;
 }
 
-/* big italic uppercase title, like "DATA YOU CAN TRUST." */
+/* judul besar miring huruf kapital, contohnya "DATA YOU CAN TRUST." */
 .display {
   font-family: var(--font-head);
   font-weight: 800;
@@ -86,7 +86,7 @@ ol {
   text-transform: uppercase;
 }
 
-/* small blue label above a title */
+/* label kecil biru di atas judul */
 .overline {
   margin-bottom: 12px;
   font-size: 12px;
@@ -96,7 +96,7 @@ ol {
   color: var(--cobalt);
 }
 
-/* buttons */
+/* tombol */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -104,7 +104,7 @@ ol {
   gap: 8px;
   padding: 14px 26px;
   border: 1.5px solid var(--ink);
-  border-radius: 999px; /* fully rounded */
+  border-radius: 999px; /* sudutnya bulat penuh */
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -121,7 +121,7 @@ ol {
   color: var(--paper);
 }
 
-/* the icon files are black, invert makes them white on the dark button */
+/* file ikonnya hitam, invert bikin jadi putih di tombol gelap */
 .btn-primary img {
   filter: invert(1);
 }
@@ -146,9 +146,9 @@ ol {
   font-size: 14px;
 }
 
-/* header and navigation */
+/* header dan navigasi */
 .site-header {
-  position: sticky; /* header stays on top while scrolling */
+  position: sticky; /* header tetap di atas waktu di-scroll */
   top: 0;
   z-index: 10;
   background-color: var(--paper);
@@ -178,7 +178,7 @@ ol {
   height: 34px;
 }
 
-/* put the menu links exactly in the middle of the header */
+/* taruh link menu pas di tengah header */
 .site-nav ul {
   position: absolute;
   top: 50%;
@@ -198,14 +198,14 @@ ol {
   transition: color 0.2s, border-color 0.2s;
 }
 
-/* underline for hover and for the page you are on */
+/* garis bawah waktu hover dan untuk halaman yang lagi dibuka */
 .site-nav ul a:hover,
 .site-nav ul a.active {
   color: var(--ink);
   border-color: var(--cobalt);
 }
 
-/* hamburger button is hidden on desktop, see the mobile part at the bottom */
+/* tombol hamburger disembunyikan di desktop, lihat bagian mobile di bawah */
 .nav-toggle {
   display: none;
   padding: 8px;
@@ -220,12 +220,12 @@ ol {
   height: 22px;
 }
 
-/* home: hero section */
+/* home: bagian hero */
 .hero {
   padding: 72px 0 88px;
 }
 
-/* two columns, the text side is a bit wider */
+/* dua kolom, sisi teks sedikit lebih lebar */
 .hero-inner {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -245,7 +245,7 @@ ol {
   font-weight: 500;
 }
 
-/* blue dot in front of the pill text */
+/* titik biru di depan teks pill */
 .pill::before {
   content: "";
   width: 8px;
@@ -255,7 +255,7 @@ ol {
 }
 
 .hero h1 {
-  font-size: clamp(52px, 8vw, 104px); /* grows with the screen, min 52px and max 104px */
+  font-size: clamp(52px, 8vw, 104px); /* ikut membesar sesuai layar, minimal 52px dan maksimal 104px */
 }
 
 .hero-lead {
@@ -272,7 +272,7 @@ ol {
   margin-top: 36px;
 }
 
-/* blue box with the numbers */
+/* kotak biru berisi angka */
 .hero-panel {
   padding: 44px 40px;
   border-radius: 28px;
@@ -309,12 +309,12 @@ ol {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* shared section layout */
+/* layout section yang dipakai bersama */
 .section {
   padding: 80px 0;
 }
 
-/* title on the left, link on the right */
+/* judul di kiri, link di kanan */
 .section-head {
   display: flex;
   align-items: flex-end;
@@ -337,7 +337,7 @@ ol {
   color: var(--cobalt);
 }
 
-/* dataset cards */
+/* card dataset */
 .dataset-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -351,7 +351,7 @@ ol {
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
-/* card moves up a little and gets a shadow on hover */
+/* card naik sedikit dan muncul bayangan waktu di-hover */
 .dataset-card:hover {
   transform: translateY(-4px);
   border-color: var(--ink);
@@ -400,7 +400,7 @@ ol {
 }
 
 .dataset-card p {
-  flex-grow: 1; /* pushes the size/downloads row to the bottom so all cards line up */
+  flex-grow: 1; /* dorong baris ukuran/download ke bawah supaya semua card sejajar */
   font-size: 14px;
   color: var(--gray-text);
 }
@@ -426,7 +426,7 @@ ol {
   height: 16px;
 }
 
-/* blue version of the card (the first one) */
+/* versi biru dari card (card pertama) */
 .dataset-card.is-featured {
   background-color: var(--cobalt);
   border-color: var(--cobalt);
@@ -465,7 +465,7 @@ ol {
   color: var(--gray-text);
 }
 
-/* every row uses the same 4 columns: rank, name, datasets, downloads */
+/* setiap baris pakai 4 kolom yang sama: peringkat, nama, datasets, downloads */
 .lb-row {
   display: grid;
   grid-template-columns: 64px 1fr 90px 100px;
@@ -485,7 +485,7 @@ ol {
   color: var(--gray-text);
 }
 
-/* first place */
+/* peringkat pertama */
 .lb-row.is-top {
   border-bottom: 0;
   border-radius: var(--radius);
@@ -510,7 +510,7 @@ ol {
   gap: 14px;
 }
 
-/* round avatar with initials */
+/* avatar bulat berisi inisial */
 .avatar {
   display: grid;
   place-items: center;
@@ -606,7 +606,7 @@ ol {
   font-size: 13px;
 }
 
-/* tablet: hero and leaderboard become one column, cards become 2 per row */
+/* tablet: hero dan leaderboard jadi satu kolom, card jadi 2 per baris */
 @media (max-width: 1023px) {
   .hero-inner,
   .leaderboard-wrap {
@@ -619,7 +619,7 @@ ol {
   }
 }
 
-/* mobile, screens below 768px */
+/* mobile, layar di bawah 768px */
 @media (max-width: 767px) {
   :root {
     --header-height: 68px;
@@ -633,7 +633,7 @@ ol {
     display: block;
   }
 
-  /* menu becomes a dropdown under the header, hidden until the button is clicked */
+  /* menu jadi dropdown di bawah header, tersembunyi sampai tombolnya diklik */
   .site-nav {
     display: none;
     position: absolute;
@@ -648,7 +648,7 @@ ol {
     box-shadow: var(--shadow);
   }
 
-  /* main.js adds the is-open class */
+  /* class is-open ditambahkan oleh main.js */
   .site-nav.is-open {
     display: flex;
   }
@@ -701,10 +701,10 @@ ol {
   }
 
   .dataset-grid {
-    grid-template-columns: 1fr; /* one card per row */
+    grid-template-columns: 1fr; /* satu card per baris */
   }
 
-  /* not enough room for 4 columns, so the Datasets column is hidden */
+  /* tidak cukup tempat untuk 4 kolom, jadi kolom Datasets disembunyikan */
   .lb-row {
     grid-template-columns: 40px 1fr 64px;
     gap: 12px;

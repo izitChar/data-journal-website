@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Datasets | Data Journal</title>
+  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <!-- font dari Google Fonts (Inter untuk teks biasa, Inter Tight untuk judul) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,700;0,800;1,800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- header (sama di semua halaman) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo-mark.svg" alt="">
+        <span>Data Journal</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <img src="assets/icons/menu.svg" alt="">
+      </button>
+
+      <!-- di halaman ini yang active adalah Explore -->
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html" class="active" aria-current="page">Explore</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+        <a href="upload.html" class="btn btn-primary btn-sm">
+          <img src="assets/icons/upload.svg" alt="">
+          Upload Dataset
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- judul halaman -->
+    <section class="page-intro">
+      <div class="container page-intro-inner">
+        <div>
+          <p class="overline">Explore datasets</p>
+          <h1 class="display">Find your next<br>dataset.</h1>
+        </div>
+        <div>
+          <p>Datasets are grouped by field. Each card lists the file format and size, so you know what you are downloading before you open it.</p>
+          <!-- link ke tiap kategori di bawah, pakai id section -->
+          <div class="category-links">
+            <a href="#nlp">Natural Language</a>
+            <a href="#cv">Computer Vision</a>
+            <a href="#bio">Bioinformatics</a>
+            <a href="#finance">Finance</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- kategori 1: natural language -->
+    <section class="category-section" id="nlp">
+      <div class="container">
+        <div class="category-title">
+          <h2>Natural Language Processing</h2>
+          <span class="count">2,940 datasets</span>
+        </div>
+
+        <div class="dataset-grid">
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Natural Language</span>
+                <span class="badge">CSV</span>
+              </div>
+              <h3>Indo News Corpus 2025</h3>
+              <p>2.1M Indonesian news articles from 40 outlets, cleaned and labeled by topic.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">840 MB</span>
+                <span><img src="assets/icons/download.svg" alt="">9.8k</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Natural Language</span>
+                <span class="badge">JSON</span>
+              </div>
+              <h3>Product Review Sentiment</h3>
+              <p>540k product reviews in English and Indonesian with sentiment labels.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">210 MB</span>
+                <span><img src="assets/icons/download.svg" alt="">6.3k</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Natural Language</span>
+                <span class="badge">CSV</span>
+              </div>
+              <h3>Java-Indo Parallel Text</h3>
+              <p>120k aligned Javanese and Indonesian sentence pairs for translation.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">64 MB</span>
+                <span><img src="assets/icons/download.svg" alt="">1.9k</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- kategori 2: computer vision -->
+    <section class="category-section" id="cv">
+      <div class="container">
+        <div class="category-title">
+          <h2>Computer Vision</h2>
+          <span class="count">3,860 datasets</span>
+        </div>
+
+        <div class="dataset-grid">
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Computer Vision</span>
+                <span class="badge">ZIP</span>
+              </div>
+              <h3>Street Scenes Jakarta</h3>
+              <p>48,000 street photos with bounding boxes for vehicles, people, and signs.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">6.2 GB</span>
+                <span><img src="assets/icons/download.svg" alt="">4.1k</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Computer Vision</span>
+                <span class="badge">ZIP</span>
+              </div>
+              <h3>Plant Disease Leaves</h3>
+              <p>54k leaf images across 38 crop disease classes, photographed in the field.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">1.9 GB</span>
+                <span><img src="assets/icons/download.svg" alt="">5.2k</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Computer Vision</span>
+                <span class="badge">ZIP</span>
+              </div>
+              <h3>Handwritten Aksara Jawa</h3>
+              <p>12k handwritten Javanese script characters across 20 classes.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">380 MB</span>
+                <span><img src="assets/icons/download.svg" alt="">1.4k</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- kategori 3: bioinformatics -->
+    <section class="category-section" id="bio">
+      <div class="container">
+        <div class="category-title">
+          <h2>Bioinformatics</h2>
+          <span class="count">2,210 datasets</span>
+        </div>
+
+        <div class="dataset-grid">
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Bioinformatics</span>
+                <span class="badge">PARQUET</span>
+              </div>
+              <h3>Human Gut Microbiome</h3>
+              <p>16S rRNA sequences from 3,200 samples with diet and health metadata.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">1.4 GB</span>
+                <span><img src="assets/icons/download.svg" alt="">2.7k</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Bioinformatics</span>
+                <span class="badge">CSV</span>
+              </div>
+              <h3>Tumor Gene Expression</h3>
+              <p>RNA-seq expression for 800 tumor samples across 20,000 genes.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">520 MB</span>
+                <span><img src="assets/icons/download.svg" alt="">2.2k</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Bioinformatics</span>
+                <span class="badge">JSON</span>
+              </div>
+              <h3>Protein Structures Mini</h3>
+              <p>25k protein structures with sequence, length, and fold class.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">980 MB</span>
+                <span><img src="assets/icons/download.svg" alt="">1.6k</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- kategori 4: finance -->
+    <section class="category-section" id="finance">
+      <div class="container">
+        <div class="category-title">
+          <h2>Finance</h2>
+          <span class="count">1,640 datasets</span>
+        </div>
+
+        <div class="dataset-grid">
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Finance</span>
+                <span class="badge">CSV</span>
+              </div>
+              <h3>IDX Daily Stock Prices</h3>
+              <p>Daily OHLCV prices for every stock on the Indonesia Stock Exchange since 2010.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">312 MB</span>
+                <span><img src="assets/icons/download.svg" alt="">7.5k</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Finance</span>
+                <span class="badge">CSV</span>
+              </div>
+              <h3>Rupiah Exchange Rates</h3>
+              <p>Daily IDR rates against 30 currencies from 2000 to today.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">18 MB</span>
+                <span><img src="assets/icons/download.svg" alt="">3.9k</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="dataset-card">
+            <a href="detail.html">
+              <div class="card-top">
+                <span class="card-category">Finance</span>
+                <span class="badge">CSV</span>
+              </div>
+              <h3>SME Loan Defaults</h3>
+              <p>Anonymized small-business loan records with repayment outcome, 2018 to 2024.</p>
+              <div class="card-meta">
+                <span><img src="assets/icons/file.svg" alt="">96 MB</span>
+                <span><img src="assets/icons/download.svg" alt="">2.8k</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- footer (sama di semua halaman) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="assets/images/logo-mark-white.svg" alt="">
+            <span>Data Journal</span>
+          </a>
+          <p>Open datasets shared by the community, free for everyone.</p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="explore.html">Explore</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="upload.html">Upload Dataset</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Follow</h4>
+            <ul>
+              <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://x.com" target="_blank" rel="noopener">X</a></li>
+              <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-bottom">&copy; 2026 Data Journal. Every dataset is shared under its stated license.</p>
+    </div>
+  </footer>
+
+  <!-- script untuk menu di HP -->
+  <script src="js/main.js"></script>
+</body>
+</html>

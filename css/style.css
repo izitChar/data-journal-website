@@ -22,6 +22,10 @@
 }
 
 /* reset dasar */
+html {
+  scroll-behavior: smooth; /* scroll halus waktu klik link ke bagian lain di halaman */
+}
+
 *,
 *::before,
 *::after {
@@ -547,6 +551,86 @@ ol {
   font-weight: 600;
 }
 
+/* explore: judul halaman */
+.page-intro {
+  padding: 72px 0 48px;
+  border-bottom: 1px solid var(--gray-line);
+}
+
+/* judul di kiri, deskripsi dan link kategori di kanan */
+.page-intro-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: end;
+  gap: 56px;
+}
+
+.page-intro h1 {
+  font-size: clamp(44px, 7vw, 88px);
+}
+
+.page-intro-inner p {
+  color: var(--gray-text);
+}
+
+/* link kategori bentuknya seperti tombol kecil */
+.category-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.category-links a {
+  padding: 8px 16px;
+  border: 1px solid var(--gray-line);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.category-links a:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* explore: satu section per kategori */
+.category-section {
+  padding-top: 64px;
+  scroll-margin-top: var(--header-height); /* supaya judul tidak ketutup header waktu lompat dari link kategori */
+}
+
+.category-section:last-of-type {
+  padding-bottom: 80px;
+}
+
+.category-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.category-title h2 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* jumlah dataset di sebelah judul kategori */
+.count {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-text);
+  background-color: var(--gray-soft);
+}
+
 /* footer */
 .site-footer {
   margin-top: 40px;
@@ -606,10 +690,11 @@ ol {
   font-size: 13px;
 }
 
-/* tablet: hero dan leaderboard jadi satu kolom, card jadi 2 per baris */
+/* tablet: hero, leaderboard, dan judul explore jadi satu kolom, card jadi 2 per baris */
 @media (max-width: 1023px) {
   .hero-inner,
-  .leaderboard-wrap {
+  .leaderboard-wrap,
+  .page-intro-inner {
     grid-template-columns: 1fr;
     gap: 48px;
   }
@@ -702,6 +787,18 @@ ol {
 
   .dataset-grid {
     grid-template-columns: 1fr; /* satu card per baris */
+  }
+
+  .page-intro {
+    padding: 48px 0 36px;
+  }
+
+  .category-section {
+    padding-top: 48px;
+  }
+
+  .category-title h2 {
+    font-size: 24px;
   }
 
   /* tidak cukup tempat untuk 4 kolom, jadi kolom Datasets disembunyikan */

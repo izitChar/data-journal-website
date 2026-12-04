@@ -727,18 +727,16 @@ ol {
   font-weight: 700;
 }
 
-/* list "what's inside": kotak dengan garis antar baris */
+/* list "what's inside": garis antar baris, tanpa padding kiri supaya sejajar dengan judul */
 .check-list {
   max-width: 680px;
-  border: 1px solid var(--gray-line);
-  border-radius: var(--radius);
 }
 
 .check-list li {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px 20px;
+  padding: 14px 0;
   border-bottom: 1px solid var(--gray-line);
   font-size: 15px;
   color: #3A3A3A;

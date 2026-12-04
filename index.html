@@ -30,7 +30,7 @@
           <li><a href="explore.html">Explore</a></li>
           <li><a href="about.html">About Us</a></li>
         </ul>
-        <a href="upload.html" class="btn btn-accent btn-sm">
+        <a href="upload.html" class="btn btn-primary btn-sm">
           <img src="assets/icons/upload.svg" alt="">
           Upload Dataset
         </a>
@@ -44,27 +44,29 @@
     <section class="hero">
       <div class="container hero-inner">
         <div>
-          <p class="eyebrow">Open data platform</p>
-          <h1>Open data<br>for everyone.</h1>
+          <p class="pill">12,400+ open datasets &middot; 100% free</p>
+          <h1 class="display">Data you<br>can trust.</h1>
           <p class="hero-lead">
-            Data Journal is an open platform for developers, researchers, and students.
-            Find curated, well-documented datasets from Bioinformatics to Finance,
-            free to download and reuse.
+            Curated, open-source datasets for developers, researchers, and students.
+            Free, documented, and built by the community.
           </p>
           <div class="hero-actions">
-            <a href="explore.html" class="btn btn-accent">
-              Explore Datasets
+            <a href="explore.html" class="btn btn-primary">
               <img src="assets/icons/arrow-right.svg" alt="">
+              Explore Datasets
             </a>
-            <a href="upload.html" class="btn btn-ghost">Share a Dataset</a>
+            <a href="upload.html" class="btn btn-outline">Upload yours</a>
           </div>
         </div>
 
-        <ul class="hero-stats">
-          <li><strong>12,400+</strong><span>Open datasets</span></li>
-          <li><strong>3,100</strong><span>Contributors</span></li>
-          <li><strong>6</strong><span>Fields of study</span></li>
-        </ul>
+        <div class="hero-panel">
+          <h2>Data Journal in numbers</h2>
+          <ul class="hero-stats">
+            <li><strong>12,400+</strong><span>Open datasets across 6 fields</span></li>
+            <li><strong>3,100</strong><span>Contributors from 190 countries</span></li>
+            <li><strong>100%</strong><span>Free to download and reuse</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -72,25 +74,22 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Featured datasets</p>
-            <h2>Trending this week</h2>
-          </div>
+          <h2 class="display">Featured datasets</h2>
           <a href="explore.html" class="link-arrow">See all datasets &rarr;</a>
         </div>
 
         <div class="dataset-grid">
-          <article class="dataset-card">
+          <article class="dataset-card is-featured">
             <a href="detail.html">
               <div class="card-top">
-                <span class="tag">Natural Language</span>
-                <span class="format">CSV</span>
+                <span class="card-category">Natural Language</span>
+                <span class="badge">CSV</span>
               </div>
               <h3>Indo News Corpus 2025</h3>
               <p>2.1M Indonesian news articles from 40 outlets, cleaned and labeled by topic.</p>
               <div class="card-meta">
-                <span>840 MB</span>
-                <span>9.8k downloads</span>
+                <span><img src="assets/icons/file.svg" alt="">840 MB</span>
+                <span><img src="assets/icons/download.svg" alt="">9.8k</span>
               </div>
             </a>
           </article>
@@ -98,14 +97,14 @@
           <article class="dataset-card">
             <a href="detail.html">
               <div class="card-top">
-                <span class="tag">Computer Vision</span>
-                <span class="format">ZIP</span>
+                <span class="card-category">Computer Vision</span>
+                <span class="badge">ZIP</span>
               </div>
               <h3>Street Scenes Jakarta</h3>
               <p>48,000 street photos with bounding boxes for vehicles, people, and signs.</p>
               <div class="card-meta">
-                <span>6.2 GB</span>
-                <span>4.1k downloads</span>
+                <span><img src="assets/icons/file.svg" alt="">6.2 GB</span>
+                <span><img src="assets/icons/download.svg" alt="">4.1k</span>
               </div>
             </a>
           </article>
@@ -113,29 +112,14 @@
           <article class="dataset-card">
             <a href="detail.html">
               <div class="card-top">
-                <span class="tag">Finance</span>
-                <span class="format">CSV</span>
+                <span class="card-category">Finance</span>
+                <span class="badge">CSV</span>
               </div>
               <h3>IDX Daily Stock Prices</h3>
               <p>Daily OHLCV prices for every stock on the Indonesia Stock Exchange since 2010.</p>
               <div class="card-meta">
-                <span>312 MB</span>
-                <span>7.5k downloads</span>
-              </div>
-            </a>
-          </article>
-
-          <article class="dataset-card">
-            <a href="detail.html">
-              <div class="card-top">
-                <span class="tag">Bioinformatics</span>
-                <span class="format">PARQUET</span>
-              </div>
-              <h3>Human Gut Microbiome</h3>
-              <p>16S rRNA sequences from 3,200 samples with diet and health metadata.</p>
-              <div class="card-meta">
-                <span>1.4 GB</span>
-                <span>2.7k downloads</span>
+                <span><img src="assets/icons/file.svg" alt="">312 MB</span>
+                <span><img src="assets/icons/download.svg" alt="">7.5k</span>
               </div>
             </a>
           </article>
@@ -144,19 +128,17 @@
     </section>
 
     <!-- ===== Leaderboard ===== -->
-    <section class="section section-soft">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Leaderboard</p>
-            <h2>Top contributors</h2>
-            <p class="section-desc">The people keeping open data alive, ranked by downloads of their datasets this month.</p>
-          </div>
+    <section class="section">
+      <div class="container leaderboard-wrap">
+        <div class="leaderboard-intro">
+          <p class="overline">Leaderboard</p>
+          <h2 class="display">Top<br>contributors</h2>
+          <p>The people keeping open data alive, ranked by downloads of their datasets this month.</p>
         </div>
 
-        <div class="leaderboard">
+        <div>
           <div class="lb-row lb-head" aria-hidden="true">
-            <span>Rank</span>
+            <span>#</span>
             <span>Contributor</span>
             <span class="lb-num lb-datasets">Datasets</span>
             <span class="lb-num">Downloads</span>
@@ -166,7 +148,7 @@
             <li class="lb-row is-top">
               <span class="lb-rank">01</span>
               <div class="lb-user">
-                <span class="avatar avatar-blue">RH</span>
+                <span class="avatar">RH</span>
                 <div>
                   <span class="lb-name">Rina Hartono</span>
                   <span class="lb-handle">@rinah</span>
@@ -178,7 +160,7 @@
             <li class="lb-row">
               <span class="lb-rank">02</span>
               <div class="lb-user">
-                <span class="avatar">ML</span>
+                <span class="avatar avatar-blue">ML</span>
                 <div>
                   <span class="lb-name">Marcus Lee</span>
                   <span class="lb-handle">@mlee.data</span>
@@ -214,7 +196,7 @@
             <li class="lb-row">
               <span class="lb-rank">05</span>
               <div class="lb-user">
-                <span class="avatar avatar-gray">DP</span>
+                <span class="avatar avatar-blue">DP</span>
                 <div>
                   <span class="lb-name">Dimas Prasetyo</span>
                   <span class="lb-handle">@dimasp</span>

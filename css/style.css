@@ -267,38 +267,13 @@ ol {
 
 /* Blue panel with platform numbers */
 .hero-panel {
-  position: relative;
-  overflow: hidden;
   padding: 44px 40px;
   border-radius: 28px;
   background-color: var(--cobalt);
   color: var(--paper);
 }
 
-.hero-panel::before,
-.hero-panel::after {
-  content: "";
-  position: absolute;
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-}
-
-.hero-panel::before {
-  top: -120px;
-  right: -120px;
-  width: 300px;
-  height: 300px;
-}
-
-.hero-panel::after {
-  top: -60px;
-  right: -60px;
-  width: 180px;
-  height: 180px;
-}
-
 .hero-panel h2 {
-  position: relative;
   margin-bottom: 28px;
   font-size: 14px;
   font-weight: 600;
@@ -308,7 +283,6 @@ ol {
 }
 
 .hero-stats li {
-  position: relative;
   padding: 18px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.25);
 }

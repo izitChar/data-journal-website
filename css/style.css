@@ -819,6 +819,40 @@ ol {
   color: var(--gray-mid);
 }
 
+/* bagian ajakan upload: judul di kiri, tombol di kanan */
+.footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.footer-cta h2 {
+  font-size: clamp(34px, 4.5vw, 56px);
+  color: var(--paper);
+}
+
+/* tombol putih khusus di atas background gelap */
+.btn-white {
+  flex-shrink: 0;
+  background-color: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+.btn-white:hover {
+  background-color: var(--cobalt);
+  border-color: var(--cobalt);
+  color: var(--paper);
+}
+
+.btn-white:hover img {
+  filter: invert(1);
+}
+
 .footer-top {
   display: flex;
   justify-content: space-between;
@@ -839,7 +873,7 @@ ol {
 
 .footer-links {
   display: flex;
-  gap: 96px;
+  gap: 80px;
 }
 
 .footer-links h4 {
@@ -861,13 +895,25 @@ ol {
   transition: color 0.2s;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.back-to-top:hover {
   color: #8EA3FF;
 }
 
+/* copyright di kiri, back to top di kanan */
 .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
   padding-top: 28px;
   font-size: 13px;
+}
+
+.back-to-top {
+  font-weight: 600;
+  color: var(--paper);
+  transition: color 0.2s;
 }
 
 /* tablet: hero, leaderboard, judul explore, dan isi detail jadi satu kolom, card jadi 2 per baris */
@@ -1031,11 +1077,19 @@ ol {
     font-size: 13px;
   }
 
+  /* judul dan tombol ajakan upload jadi atas bawah */
+  .footer-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .footer-top {
     flex-direction: column;
   }
 
+  /* 3 kolom link boleh turun ke baris baru kalau tidak muat */
   .footer-links {
-    gap: 56px;
+    flex-wrap: wrap;
+    gap: 40px 56px;
   }
 }
